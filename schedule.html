@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Maker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>PMU Schedule Maker</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="schedule.html">Create Schedule</a></li>
+                <li><a href="View.html">View Schedule</a></li>
+                <li><a href="timer.html">Study Timer</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="settings.html">Settings</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h2>Create your Schedule</h2>
+
+        <form id="schedule-form">
+            <label for="course-name">Class Name:</label>
+            <input type="text" id="course-name" placeholder="Web Programming" required>
+
+            <label for="class-days">Class Days:</label>
+            <select id="class-days" required>
+                <option value="Sunday">Sunday</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Monday-Wednesday">Monday-Wednesday</option>
+                <option value="Sunday-Tuesday">Sunday-Tuesday</option>
+                <option value="Sunday-Thursday">Sunday-Thursday</option>
+                <option value="Sunday-Tuesday-Thursday">Sunday-Tuesday-Thursday</option>
+                <option value="Monday-Wednesday-Thursday">Monday-Wednesday-Thursday</option>
+            </select>
+            <label for="class-location">Class Location:</label>
+            <input type="text" id="class-location" placeholder="S-152" required>
+
+            <label for="class-time">Class Time:</label>
+            <input type="time" id="class-time" required>
+
+            <button type="submit">Add Class</button>
+            <a href="view.html" class="button">View Schedule</a>
+        </form>
+    </main>
+
+    <footer>
+        <p>2025 &copy; PMU Schedule Maker. <strong>All Rights Reserved</strong></p> 
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

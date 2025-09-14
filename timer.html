@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Timer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>PMU Schedule Maker</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="schedule.html">Create Schedule</a></li>
+                <li><a href="View.html">View Schedule</a></li>
+                <li><a href="timer.html">Study Timer</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="settings.html">Settings</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header> 
+
+    <main>
+        <div class="timer-container">
+        <h2>Study Timer</h2>
+        <p>Set a timer for your study sessions. Enter the time in minutes and click "Start".</p>
+        <input type="number" id="time-input" min="1" placeholder="30" required>
+        <div id="timer-display">00:00</div>
+        <button onclick="startTimer()">Start</button>
+        <button onclick="pauseTimer()">Pause</button>
+        <button onclick="resetTimer()">Reset</button>
+        </div>
+        </div>
+    </main>
+    <footer>
+        <p>2025 &copy; PMU Schedule Maker. <strong>All Rights Reserved</strong></p> 
+    </footer>
+    <script>
+        window.onload = function () {
+    if (!sessionStorage.getItem("greeted")) {
+    let time = new Date().getHours();
+    let greeting = time < 12 ? "Good Morning" : time < 18 ? "Good Afternoon" : "Good Evening";
+    alert(greeting);
+    sessionStorage.setItem("greeted", true);
+    }
+
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+        let toggleButton = document.getElementById("toggle-dark-mode");
+        if (toggleButton) toggleButton.textContent = "Light Mode";
+    }
+};
+
+document.addEventListener("DOMContentLoaded", function () {
+    let toggleButton = document.getElementById("toggle-dark-mode");
+    if (toggleButton) {
+        toggleButton.addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
+            let mode = document.body.classList.contains("dark-mode") ? "dark" : "light";
+            localStorage.setItem("theme", mode);
+            this.textContent = mode === "dark" ? "Light Mode" : "Dark Mode";
+        });
+    }
+});
+let timer;
+  let totalSeconds = 0;
+  let remainingSeconds = 0;
+  let isPaused = false;
+
+  function startTimer() {
+    const minutes = parseInt(document.getElementById("time-input").value);
+    if (!minutes || minutes <= 0) {
+      alert("Please enter a valid number of minutes.");
+      return;
+    }
+
+    if (!isPaused) {
+      totalSeconds = minutes * 60;
+      remainingSeconds = totalSeconds;
+    }
+
+    isPaused = false;
+
+    clearInterval(timer);
+    timer = setInterval(updateTimer, 1000);
+    displayTime(remainingSeconds);
+  }
+
+  function updateTimer() {
+    if (remainingSeconds <= 0) {
+      clearInterval(timer);
+      document.getElementById("timer-display").textContent = "0:00";
+      alert("Time's up!");
+      return;
+    }
+
+    remainingSeconds--;
+    displayTime(remainingSeconds);
+  }
+
+  function pauseTimer() {
+    clearInterval(timer);
+    isPaused = true;
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    remainingSeconds = 0;
+    isPaused = false;
+    document.getElementById("timer-display").textContent = "0:00";
+    document.getElementById("time-input").value = "";
+  }
+
+  function displayTime(seconds) {
+    const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+    const secs = (seconds % 60).toString().padStart(2, '0');
+    document.getElementById("timer-display").textContent = `${mins}:${secs}`;
+  }
+    </script>
+</body>
+</html>

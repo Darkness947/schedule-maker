@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Schedule</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>PMU Schedule Maker</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="schedule.html">Create Schedule</a></li>
+                <li><a href="View.html">View Schedule</a></li>
+                <li><a href="timer.html">Study Timer</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="settings.html">Settings</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header> 
+   
+    <main>
+        <div id="pdf-content">
+        <h2>Your Weekly Schedule</h2>
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>Course Name</th>
+                    <th>Days</th>
+                    <th>Location</th>
+                    <th>Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="schedule-view"></tbody>
+        </table>
+        </div>
+        <button id="export-pdf">Export to PDF</button>
+    </main>
+    
+    <footer>
+        <p>2025 &copy; PMU Schedule Maker. <strong>All Rights Reserved</strong></p> 
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
